@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Number Card — Japan Life Guides · Peakademy</title>
+<style>
+:root{--pine:#0d3b2e;--pine2:#082a20;--gold:#c9a227;--paper:#faf8f2;--ink:#20302a;--muted:#5b6b64;--card:#ffffff;--line:#e5e0d0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,"Segoe UI",Roboto,"Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.65}
+.langbar{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:1px solid var(--line);padding:8px 12px;display:flex;align-items:center;justify-content:center;gap:8px}
+.langbar .globe{font-size:1.05rem}
+.langbar select{background:var(--pine);color:#fff;border:none;border-radius:999px;padding:9px 34px 9px 16px;font-size:.95rem;font-weight:600;max-width:78vw;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6'><path d='M1 1l4 4 4-4' stroke='white' stroke-width='2' fill='none'/></svg>");background-repeat:no-repeat;background-position:right 14px center;cursor:pointer}
+header.hero{background:linear-gradient(160deg,var(--pine),var(--pine2));color:#fff;text-align:center;padding:34px 18px 28px}
+.kicker{color:var(--gold);letter-spacing:.18em;font-size:.78rem;font-weight:700}
+h1{font-size:2rem;margin:.35em 0 .3em;line-height:1.25}
+.hero p{max-width:640px;margin:0 auto;color:#e8e4d4}
+main{max-width:860px;margin:0 auto;padding:18px 16px 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 20px 14px;margin:16px 0;box-shadow:0 2px 10px rgba(13,59,46,.05)}
+.card h2{color:var(--pine);margin:.1em 0 .5em;font-size:1.3rem}
+.card h3{color:var(--pine);margin:1em 0 .3em;font-size:1.05rem}
+.step{display:flex;gap:12px;margin:12px 0}
+.num{flex:0 0 34px;height:34px;border-radius:50%;background:var(--pine);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+.step p{margin:.2em 0}
+table{width:100%;border-collapse:collapse;margin:10px 0}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f1eddd;color:var(--pine)}
+.warn{background:#fdf3e3;border:1px solid #ecd9ac;border-radius:10px;padding:12px 14px;margin:12px 0}
+.stamp{display:inline-block;background:#f1eddd;border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.85rem;color:var(--pine);font-weight:600}
+.guide-grid{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:640px){.guide-grid{grid-template-columns:1fr 1fr}}
+.guide-card{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 2px 10px rgba(13,59,46,.05)}
+.guide-card h3{margin:.2em 0;color:var(--pine)}
+.guide-card p{margin:.3em 0;color:var(--muted)}
+.guide-card .go{color:var(--gold);font-weight:700}
+.backlink{display:inline-block;margin:14px 0 0;color:var(--pine);font-weight:700;text-decoration:none}
+ul{margin:.4em 0 .8em;padding-left:1.2em}
+li{margin:.25em 0}
+.small{font-size:.9rem;color:var(--muted)}
+</style>
+<style>
+/* Peakademy standard footer — complete CSS (overrides earlier partial copy) */
+
+      :root{
+        color-scheme: light dark;
+        --page-bg:#eceae4;
+        --page-ink:#3c3a34;
+        --page-ink-soft:#6f6c62;
+        --pine:#123527;
+        --pine-deep:#0c271c;
+        --gold:#c9a24b;
+        --gold-light:#f0dc96;
+        --gold-soft:#cdbd8d;
+        --cream:#efe9d6;
+        --serif:Georgia,"Times New Roman",Times,serif;
+        --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --page-bg:#1d1d1b;
+          --page-ink:#d8d5cc;
+          --page-ink-soft:#9b978c;
+        }
+      }
+      *{box-sizing:border-box}
+      html,body{margin:0;padding:0}
+      body{
+        font-family:var(--sans);
+        background:var(--page-bg);
+        color:var(--page-ink);
+        min-height:100vh;
+        display:flex;
+        flex-direction:column;
+      }
+
+      /* ---------- Sample label (not part of the footer) ---------- */
+      
+      .sample-label h1{
+        font-family:var(--serif);
+        font-size:1.35rem;
+        font-weight:700;
+        margin:0 0 10px;
+      }
+      .sample-label p{
+        margin:0;
+        font-size:.95rem;
+        line-height:1.55;
+        color:var(--page-ink-soft);
+      }
+      .spacer{flex:1}
+
+      /* ---------- The footer (exactly as it would sit under the live site) ---------- */
+      footer.site-footer{
+        background:linear-gradient(180deg,var(--pine) 0%,var(--pine-deep) 100%);
+        color:var(--cream);
+        border-top:3px solid var(--gold);
+        width:100%;
+      }
+      .footer-inner{
+        max-width:1120px;
+        margin:0 auto;
+        padding:44px 24px 0;
+      }
+      .footer-top{
+        text-align:center;
+        padding-bottom:30px;
+        border-bottom:1px solid rgba(201,162,75,.35);
+      }
+      .footer-emblem{
+        display:block;
+        width:150px;
+        height:auto;
+        margin:0 auto 12px;
+      }
+      .f-brand{
+        font-family:var(--serif);
+        font-size:1.6rem;
+        font-weight:700;
+        letter-spacing:.02em;
+        color:var(--gold-light);
+        margin:0;
+      }
+      .f-tagline{
+        margin:6px 0 0;
+        font-size:.9rem;
+        color:var(--gold-soft);
+      }
+      .footer-cols{
+        display:grid;
+        grid-template-columns:1fr;
+        gap:34px;
+        padding:34px 0 30px;
+      }
+      @media (min-width:640px){
+        .footer-cols{grid-template-columns:1fr 1fr}
+      }
+      @media (min-width:1024px){
+        .footer-cols{grid-template-columns:1.15fr .8fr 1fr 1fr 1.5fr 1.15fr}
+      }
+      .f-col h3{
+        font-family:var(--serif);
+        font-size:1.02rem;
+        font-weight:700;
+        color:var(--gold-light);
+        margin:0 0 12px;
+        padding-bottom:8px;
+        border-bottom:1px solid rgba(201,162,75,.35);
+      }
+      .f-col p{
+        margin:0 0 12px;
+        font-size:.9rem;
+        line-height:1.65;
+        color:var(--cream);
+      }
+      .f-col p:last-child{margin-bottom:0}
+      .f-col .note{
+        font-size:.84rem;
+        color:var(--gold-soft);
+      }
+      .f-col ul{
+        list-style:none;
+        margin:0;
+        padding:0;
+      }
+      .f-col li{margin:0}
+      footer.site-footer a{
+        color:var(--gold-light);
+        text-decoration:none;
+        font-weight:600;
+      }
+      footer.site-footer a:hover,
+      footer.site-footer a:focus-visible{
+        text-decoration:underline;
+      }
+      .f-col ul a{
+        display:inline-flex;
+        align-items:center;
+        min-height:40px;
+        padding:4px 0;
+        font-size:.92rem;
+        line-height:1.4;
+      }
+      .f-col p a{
+        display:inline-block;
+        padding:2px 0;
+      }
+      /* ---------- FAQ accordion (inside the FAQ footer block) ---------- */
+      .faq details{
+        border-bottom:1px solid rgba(201,162,75,.25);
+      }
+      .faq details:last-of-type{border-bottom:none}
+      .faq summary{
+        list-style:none;
+        cursor:pointer;
+        display:flex;
+        align-items:flex-start;
+        justify-content:space-between;
+        gap:10px;
+        min-height:40px;
+        padding:9px 0;
+        font-size:.92rem;
+        font-weight:600;
+        line-height:1.4;
+        color:var(--cream);
+      }
+      .faq summary::-webkit-details-marker{display:none}
+      .faq summary::after{
+        content:"+";
+        flex:none;
+        font-weight:700;
+        color:var(--gold-light);
+      }
+      .faq details[open ] summary::after{content:"\2013"}
+      .faq summary:hover,
+      .faq summary:focus-visible{
+        color:var(--gold-light);
+      }
+      .faq summary:focus-visible{
+        outline:2px solid var(--gold);
+        outline-offset:2px;
+      }
+      .faq details p{
+        margin:0;
+        padding:0 0 12px;
+      }
+      .footer-bottom{
+        border-top:1px solid rgba(201,162,75,.35);
+        padding:18px 0 24px;
+        text-align:center;
+        font-size:.85rem;
+        color:var(--gold-soft);
+      }
+      .footer-bottom p{margin:0}
+    
+footer.site-footer{margin-top:26px}
+footer.site-footer .footer-bottom{padding-bottom:86px}
+</style>
+</head>
+<body>
+<div class="langbar"><span class="globe">🌐</span><select id="langsel" aria-label="Language"></select></div>
+<header class="hero"><div class="kicker">JAPAN LIFE GUIDES · PEAKADEMY</div><h1 data-i18n="hero_h1">My Number Card</h1><p data-i18n="hero_sub">How to get Japan's most useful card — apply, pick it up, set your PINs, and keep it valid.</p></header><main><p><span class="stamp" data-i18n="stamp">Checked against official sources on 6 December 2026</span></p>
+<div class="card"><h2 data-i18n="diff_h2">The number and the card are different things</h2><p data-i18n="diff_p">Your <strong>My Number</strong> is a 12-digit number assigned to you automatically when you first register your address in Japan. It is yours for life. The <strong>My Number Card</strong> is the plastic photo ID card you apply for separately — free of charge. The paper notification that arrives by post (個人番号通知書) proves your number, but it is <strong>not</strong> an ID document.</p></div>
+<div class="card"><h2 data-i18n="steps_h2">Step by step</h2><div class="step"><div class="num">1</div><p data-i18n="step1"><strong>Register your address.</strong> The card starts with a resident record. After you file your moving-in notification at your city office, your Individual Number notification is mailed to your registered address by simple registered mail, usually in about 2–3 weeks. It contains your application form, a 23-digit application ID, and a QR code.</p></div><div class="step"><div class="num">2</div><p data-i18n="step2"><strong>Apply — free.</strong> Choose one: by smartphone (scan the QR code), by computer, at a supported ID photo booth, by post, or with help at your city office. Your photo must be recent (within 6 months), front-facing, no hat, plain background.</p></div><div class="step"><div class="num">3</div><p data-i18n="step3"><strong>Wait for the pickup notice.</strong> About a month after applying (it varies by city), an issuance notice postcard (交付通知書) arrives. It names the office and the deadline for pickup.</p></div><div class="step"><div class="num">4</div><p data-i18n="step4"><strong>Pick it up in person.</strong> Bring the pickup notice, your residence card, and the other documents listed on the notice. Some cities ask you to book the visit in advance. At the counter you set your PINs — decide them before you go.</p></div></div>
+<div class="card"><h2 data-i18n="pw_h2">The two passwords you set at pickup</h2><table><tr><th data-i18n="tbl_h1">Password</th><th data-i18n="tbl_h2">Format</th><th data-i18n="tbl_h3">Used for</th></tr><tr><td data-i18n="tbl_r1c1">Signature password</td><td data-i18n="tbl_r1c2">6–16 characters, capital letters and numbers</td><td data-i18n="tbl_r1c3">Sending official documents online — e-Tax, online applications</td></tr><tr><td data-i18n="tbl_r2c1">User PIN</td><td data-i18n="tbl_r2c2">4 digits</td><td data-i18n="tbl_r2c3">Logging in to Mynaportal, printing certificates at convenience stores, using the card as a health insurance card</td></tr></table><p class="small" data-i18n="pin_note">Entering a PIN wrong repeatedly locks it; resetting is done in person at your city office. If you lose the card, call the 24-hour suspension line immediately: 0120-95-0178 (Japanese) or 0120-0178-27 (foreign languages).</p></div>
+<div class="card"><h2 data-i18n="val_h2">Validity — the foreign-resident rule</h2><ul><li data-i18n="val_li1"><strong>Permanent residents, special permanent residents, and Highly Skilled Professional (ii):</strong> the card is valid until your 10th birthday after issue (5th birthday if you were under 18 at issue). The electronic certificates inside expire at your 5th birthday after issue.</li><li data-i18n="val_li2"><strong>Other medium- to long-term residents:</strong> the card is valid only until the <strong>expiry date of your period of stay</strong>.</li><li data-i18n="val_li3"><strong>Renewing your stay does NOT extend the card automatically.</strong> After you receive a new residence card, take it and your My Number Card to your city office to have the card's expiry updated. Renewal can be done from 3 months before expiry and is free.</li></ul></div>
+<div class="card"><h2 data-i18n="use_h2">What the card does for you</h2><ul><li data-i18n="use_li1"><strong>Health insurance card:</strong> register the card for insurance use (at a clinic reader, via Mynaportal, or at your city office). Since December 2024, new paper health insurance cards are no longer issued.</li><li data-i18n="use_li2"><strong>Certificates at convenience stores:</strong> print your residence certificate (juminhyo) and other certificates at a convenience-store printer — cheaper and open longer hours than city hall.</li><li data-i18n="use_li3"><strong>Online government services:</strong> log in to Mynaportal and file taxes with e-Tax.</li><li data-i18n="use_li4"><strong>Photo ID</strong> accepted across Japan.</li></ul></div>
+<div class="card"><h2 data-i18n="src_h2">Official sources</h2><ul><li data-i18n="src_li1"><a href="https://www.kojinbango-card.go.jp/en/">Individual Number Card — official site (J-LIS)</a></li><li data-i18n="src_li2"><a href="https://www.kojinbango-card.go.jp/hpsv/wpmng/assets/pdf/download/pamphlet-for-foreigners-en.pdf">Information for foreign residents — official pamphlet (Digital Agency / MIC)</a></li></ul><p class="small" data-i18n="src_note">This guide is a plain-language summary by Peakademy, not a government page. If anything here differs from an official page, the official page is correct.</p></div>
+</main>
+<main><p><a class="backlink" href="index.html" data-i18n="backlink">← All guides</a></p></main>
+<footer class="site-footer">
+      <div class="footer-inner">
+
+        <div class="footer-top">
+          <!-- Emblem artwork transplanted verbatim from the peakademy-hub-badge-design-sample artifact. -->
+          <svg class="footer-emblem" viewBox="0 0 220 104" aria-hidden="true">
+            <circle cx="142" cy="34" r="9" fill="#d2401e"/>
+            <path d="M56 80 C80 50 96 32 110 21 C124 32 140 50 164 80 C134 73 86 73 56 80 Z" fill="url(#fujiGold)"/>
+            <path d="M88 44 C97 34 104 27 110 21 C116 27 123 34 132 44 L124 39 L118 47 L112 39 L107 47 L101 38 L95 46 L90 39 Z" fill="#fdf6df"/>
+            <g id="fwreathL">
+              <path d="M62 82 C52 64 53 42 68 27" fill="none" stroke="#c9a24b" stroke-width="2"/>
+              <g fill="#cfa64f">
+                <use href="#lf" transform="translate(61 74) rotate(-125) scale(.8)"/>
+                <use href="#lf" transform="translate(56 58) rotate(-105) scale(.8)"/>
+                <use href="#lf" transform="translate(57 43) rotate(-85) scale(.75)"/>
+                <use href="#lf" transform="translate(64 31) rotate(-62) scale(.7)"/>
+              </g>
+              <path d="M113 97 C97 100 82 96 71 86" fill="none" stroke="#c9a24b" stroke-width="2"/>
+              <g fill="#cfa64f">
+                <use href="#lf" transform="translate(98 98) rotate(185) scale(.7)"/>
+                <use href="#lf" transform="translate(83 94) rotate(205) scale(.65)"/>
+              </g>
+            </g>
+            <use href="#fwreathL" transform="translate(220 0) scale(-1 1)"/>
+          </svg>
+          <p class="f-brand">Peakademy</p>
+          <p class="f-tagline">Free learning for life in Japan</p>
+        </div>
+
+        <div class="footer-cols">
+
+          <div class="f-col">
+            <h3>Peakademy</h3>
+            <p>Peakademy is a free learning hub for people living in Japan. This site is Peakademy's Japan Life Guides — free step-by-step guides to the paperwork of living in Japan: My Number Card, your first 14 days, opening a bank account, and renewing your period of stay. Peakademy also offers Japan Drive Sensei (free driving practice tests), Nihongo Buddy (free Japanese lessons), and the Gaimen Kirikae guide.</p>
+          </div>
+
+          <div class="f-col">
+            <h3>Quick links</h3>
+            <ul>
+              <li><a href="https://peakademy.com">Home — peakademy.com</a></li>
+ <li><a href="https://guides.peakademy.com">Japan Life Guides — guides.peakademy.com</a></li>
+ <li><a href="https://gaimenkirikae.peakademy.com">Gaimen Kirikae Guide — gaimenkirikae.peakademy.com</a></li>
+              <li><a href="https://drive.peakademy.com">Japan Drive Sensei — drive.peakademy.com</a></li>
+              <li><a href="https://nihongo.peakademy.com">Nihongo Buddy — nihongo.peakademy.com</a></li>
+            </ul>
+          </div>
+
+          <div class="f-col">
+            <h3>About Us</h3>
+            <p>Peakademy was built by a foreign resident of Japan who learned these things the hard way — preparing for the Japanese driving test and learning everyday Japanese. Everything here is free, made to help newcomers live in Japan more easily.</p>
+          </div>
+
+          <div class="f-col">
+            <h3>Contact Us</h3>
+            <p>Email: <a href="mailto:peakademy.jp@gmail.com">peakademy.jp@gmail.com</a></p>
+            <p>Message us on Facebook:</p>
+            <ul>
+              <li><a class="fb-link" href="#" data-fb="1000|5826|6212|805" rel="noopener">Peakademy</a></li>
+              <li><a class="fb-link" href="#" data-fb="6159|6792|2207|94" rel="noopener">Japan Drive Sensei</a></li>
+              <li><a class="fb-link" href="#" data-fb="6159|7047|5997|32" rel="noopener">Nihongo Buddy</a></li>
+            </ul>
+            <p class="note">We read every message. Replies may take a few days.</p>
+          </div>
+
+          <div class="f-col faq">
+            <h3>Frequently Asked Questions</h3>
+            <details>
+              <summary>Is Peakademy free?</summary> <p>Yes. All the guides on this site are free, and no account is needed.</p>
+            </details>
+            <details>
+              <summary>Are these guides official?</summary> <p>No. They are free guides based on official sources — the Digital Agency, the Immigration Services Agency, city offices, and the banks themselves. Rules can change, so always confirm with the office or bank that handles your case.</p>
+            </details>
+            <details>
+              <summary>What languages are these guides in?</summary> <p>Twelve: English, Japanese, Simplified and Traditional Chinese, Vietnamese, Korean, Tagalog, Nepali, Indonesian, Portuguese, Burmese, and Sinhala. Use the language dropdown at the top of the page.</p>
+            </details>
+            <details>
+              <summary>Is Peakademy an official government website?</summary>
+              <p>No. Peakademy is an independent learning site, not connected to any government office or driving school.</p>
+            </details>
+            <details>
+              <summary>How can I contact you?</summary>
+              <p>By email at <a href="mailto:peakademy.jp@gmail.com">peakademy.jp@gmail.com</a>, or by message on our Facebook Pages.</p>
+            </details>
+          </div>
+
+          <div class="f-col">
+            <h3>Privacy</h3>
+            <p>These sites are free and need no account. We do not sell personal information. This site uses Google AdSense: Google and other third-party vendors use cookies to serve ads based on your prior visits to this and other websites. You can opt out of personalised advertising in <a href="https://adssettings.google.com" target="_blank" rel="noopener">Google's Ads Settings</a> or at <a href="https://aboutads.info" target="_blank" rel="noopener">aboutads.info</a>. Questions about privacy: <a href="mailto:peakademy.jp@gmail.com">peakademy.jp@gmail.com</a></p>
+          </div>
+
+        </div>
+
+        <div class="footer-bottom">
+          <p>© 2026 Peakademy. All rights reserved.</p>
+        </div>
+
+      </div>
+    </footer>
+<script>(function(){var fbBase=["https://www.face","book.com/profile.php?id="].join("");var links=document.querySelectorAll(".fb-link");for(var i=0;i<links.length;i++){var id=links[i].getAttribute("data-fb").split("|").join("");links[i].setAttribute("href",fbBase+id);}})();</script>
+<script>
+var NAMES={"en": "English", "ja": "日本語", "zh-Hans": "简体中文", "zh-Hant": "繁體中文", "vi": "Tiếng Việt", "ko": "한국어", "tl": "Tagalog", "ne": "नेपाली", "id": "Bahasa Indonesia", "pt": "Português", "my": "မြန်မာ", "si": "සිංහල"};
+var I18N={"en": {"hero_h1": "My Number Card", "hero_sub": "How to get Japan's most useful card — apply, pick it up, set your PINs, and keep it valid.", "stamp": "Checked against official sources on 6 December 2026", "diff_h2": "The number and the card are different things", "diff_p": "Your <strong>My Number</strong> is a 12-digit number assigned to you automatically when you first register your address in Japan. It is yours for life. The <strong>My Number Card</strong> is the plastic photo ID card you apply for separately — free of charge. The paper notification that arrives by post (個人番号通知書) proves your number, but it is <strong>not</strong> an ID document.", "steps_h2": "Step by step", "step1": "<strong>Register your address.</strong> The card starts with a resident record. After you file your moving-in notification at your city office, your Individual Number notification is mailed to your registered address by simple registered mail, usually in about 2–3 weeks. It contains your application form, a 23-digit application ID, and a QR code.", "step2": "<strong>Apply — free.</strong> Choose one: by smartphone (scan the QR code), by computer, at a supported ID photo booth, by post, or with help at your city office. Your photo must be recent (within 6 months), front-facing, no hat, plain background.", "step3": "<strong>Wait for the pickup notice.</strong> About a month after applying (it varies by city), an issuance notice postcard (交付通知書) arrives. It names the office and the deadline for pickup.", "step4": "<strong>Pick it up in person.</strong> Bring the pickup notice, your residence card, and the other documents listed on the notice. Some cities ask you to book the visit in advance. At the counter you set your PINs — decide them before you go.", "pw_h2": "The two passwords you set at pickup", "tbl_h1": "Password", "tbl_h2": "Format", "tbl_h3": "Used for", "tbl_r1c1": "Signature password", "tbl_r1c2": "6–16 characters, capital letters and numbers", "tbl_r1c3": "Sending official documents online — e-Tax, online applications", "tbl_r2c1": "User PIN", "tbl_r2c2": "4 digits", "tbl_r2c3": "Logging in to Mynaportal, printing certificates at convenience stores, using the card as a health insurance card", "pin_note": "Entering a PIN wrong repeatedly locks it; resetting is done in person at your city office. If you lose the card, call the 24-hour suspension line immediately: 0120-95-0178 (Japanese) or 0120-0178-27 (foreign languages).", "val_h2": "Validity — the foreign-resident rule", "val_li1": "<strong>Permanent residents, special permanent residents, and Highly Skilled Professional (ii):</strong> the card is valid until your 10th birthday after issue (5th birthday if you were under 18 at issue). The electronic certificates inside expire at your 5th birthday after issue.", "val_li2": "<strong>Other medium- to long-term residents:</strong> the card is valid only until the <strong>expiry date of your period of stay</strong>.", "val_li3": "<strong>Renewing your stay does NOT extend the card automatically.</strong> After you receive a new residence card, take it and your My Number Card to your city office to have the card's expiry updated. Renewal can be done from 3 months before expiry and is free.", "use_h2": "What the card does for you", "use_li1": "<strong>Health insurance card:</strong> register the card for insurance use (at a clinic reader, via Mynaportal, or at your city office). Since December 2024, new paper health insurance cards are no longer issued.", "use_li2": "<strong>Certificates at convenience stores:</strong> print your residence certificate (juminhyo) and other certificates at a convenience-store printer — cheaper and open longer hours than city hall.", "use_li3": "<strong>Online government services:</strong> log in to Mynaportal and file taxes with e-Tax.", "use_li4": "<strong>Photo ID</strong> accepted across Japan.", "src_h2": "Official sources", "src_li1": "<a href=\"https://www.kojinbango-card.go.jp/en/\">Individual Number Card — official site (J-LIS)</a>", "src_li2": "<a href=\"https://www.kojinbango-card.go.jp/hpsv/wpmng/assets/pdf/download/pamphlet-for-foreigners-en.pdf\">Information for foreign residents — official pamphlet (Digital Agency / MIC)</a>", "src_note": "This guide is a plain-language summary by Peakademy, not a government page. If anything here differs from an official page, the official page is correct.", "backlink": "← All guides"}, "ja": {"hero_h1": "マイナンバーカード", "hero_sub": "日本で最も役立つカードの取得方法 — 申請、受け取り、暗証番号の設定、そして有効に保つ方法。", "stamp": "2026年12月6日に公式情報源で確認済み", "diff_h2": "番号とカードは別のものです", "diff_p": "あなたの<strong>マイナンバー（個人番号）</strong>は、日本で初めて住所を登録したときに自動的に割り当てられる12桁の番号です。一生変わりません。<strong>マイナンバーカード</strong>は、別途申請して取得するプラスチック製の顔写真付き身分証明カードで、発行は無料です。郵送で届く紙の通知（個人番号通知書）は番号を証明するものですが、身分証明書では<strong>ありません</strong>。", "steps_h2": "ステップバイステップ", "step1": "<strong>住所を登録する。</strong>カードの出発点は住民票です。市区町村の窓口で転入届を提出すると、個人番号通知書が簡易書留で登録住所に郵送されます。通常約2–3週間かかります。同封されているのは申請書、23桁の申請書ID、QRコードです。", "step2": "<strong>申請する — 無料。</strong>次のいずれかを選んでください：スマートフォン（QRコードを読み取る）、パソコン、対応している証明写真機、郵送、または市区町村窓口でのサポート。写真は最近（6か月以内）に撮影したもの、正面、帽子なし、無背景でなければなりません。", "step3": "<strong>受け取り通知を待つ。</strong>申請から約1か月後（市区町村により異なります）に、交付通知書のはがき（交付通知書）が届きます。そこに受け取り窓口と期限が記載されています。", "step4": "<strong>本人が受け取る。</strong>交付通知書、在留カード、通知に記載されたその他の書類を持参してください。事前予約が必要な市区町村もあります。窓口で暗証番号を設定します — 事前に決めておきましょう。", "pw_h2": "受け取り時に設定する2つのパスワード", "tbl_h1": "パスワード", "tbl_h2": "形式", "tbl_h3": "用途", "tbl_r1c1": "署名用パスワード", "tbl_r1c2": "6–16文字、英大文字と数字", "tbl_r1c3": "公的文書のオンライン送信 — e-Tax、オンライン申請", "tbl_r2c1": "利用者用暗証番号", "tbl_r2c2": "4桁", "tbl_r2c3": "マイナポータルへのログイン、コンビニでの証明書印刷、健康保険証としての利用", "pin_note": "暗証番号を繰り返し間違えるとロックされます。再設定は市区町村の窓口で本人が行います。カードを紛失した場合は、24時間対応の一時停止窓口に直ちに電話してください：0120-95-0178（日本語）または 0120-0178-27（外国語）。", "val_h2": "有効期限 — 外国人住民のルール", "val_li1": "<strong>永住者、特別永住者、高度専門職（ii）：</strong>カードの有効期限は発行から10回目の誕生日までです（発行時に18歳未満の場合は5回目の誕生日まで）。カード内の電子証明書は発行から5回目の誕生日で失効します。", "val_li2": "<strong>その他の在留資格の方：</strong>カードの有効期限は<strong>在留期間の満了日</strong>までです。", "val_li3": "<strong>在留期間を更新しても、カードは自動的には延長されません。</strong>新しい在留カードを受け取った後、在留カードとマイナンバーカードを市区町村の窓口に持参し、カードの有効期限を更新してください。更新は有効期限の3か月前から可能で、無料です。", "use_h2": "このカードでできること", "use_li1": "<strong>健康保険証：</strong>カードを保険証として利用登録します（医療機関の読み取り機、マイナポータル、または市区町村窓口で）。2024年12月以降、紙の健康保険証は新規発行されていません。", "use_li2": "<strong>コンビニでの証明書取得：</strong>コンビニのプリンターで住民票の写し（juminhyo）などの証明書を印刷できます — 市役所より安く、長時間利用できます。", "use_li3": "<strong>オンライン行政サービス：</strong>マイナポータルにログインし、e-Taxで税金の申告ができます。", "use_li4": "日本全国で通用する<strong>顔写真付き身分証明書</strong>。", "src_h2": "公式情報源", "src_li1": "<a href=\"https://www.kojinbango-card.go.jp/en/\">個人番号カード — 公式サイト（J-LIS）</a>", "src_li2": "<a href=\"https://www.kojinbango-card.go.jp/hpsv/wpmng/assets/pdf/download/pamphlet-for-foreigners-en.pdf\">外国人住民向け情報 — 公式パンフレット（デジタル庁／総務省）</a>", "src_note": "このガイドはPeakademyによる平易な要約であり、政府のページではありません。公式ページの内容と異なる場合は、公式ページが正しいものとします。", "backlink": "← すべてのガイド"}, "zh-Hans": {"hero_h1": "个人编号卡（My Number Card）", "hero_sub": "如何获得日本最实用的卡——申请、领取、设置密码，并保持其有效。", "stamp": "于2026年12月6日根据官方来源核实", "diff_h2": "编号和卡是两回事", "diff_p": "您的<strong>个人编号（My Number）</strong>是您首次在日本登记住址时自动分配给您的12位数字编号，终身不变。<strong>个人编号卡</strong>是您另外申请的带照片的塑料身份证卡——免费办理。邮寄送达的纸质通知（個人番号通知書）可以证明您的编号，但它<strong>不是</strong>身份证件。", "steps_h2": "分步指南", "step1": "<strong>登记您的住址。</strong>办卡始于住民记录。在市政府窗口提交迁入申报后，您的个人编号通知将通过简易挂号信邮寄到您登记的住址，通常约需2–3周。信中包含申请表、23位申请ID和二维码。", "step2": "<strong>申请——免费。</strong>任选一种方式：智能手机（扫描二维码）、电脑、支持此功能的证件照自助机、邮寄，或在市政府窗口寻求协助。照片必须是近照（6个月以内）、正面、免冠、无背景。", "step3": "<strong>等待领取通知。</strong>申请后约一个月（因城市而异），交付通知明信片（交付通知書）将送达。上面注明了领取窗口和截止日期。", "step4": "<strong>本人亲自领取。</strong>请携带领取通知、您的在留卡，以及通知上列出的其他文件。有些城市要求提前预约。在窗口您将设置密码——请提前想好。", "pw_h2": "领取时设置的两个密码", "tbl_h1": "密码", "tbl_h2": "格式", "tbl_h3": "用途", "tbl_r1c1": "签名用密码", "tbl_r1c2": "6–16个字符，大写字母和数字", "tbl_r1c3": "在线发送官方文件——e-Tax、在线申请", "tbl_r2c1": "用户PIN码", "tbl_r2c2": "4位数字", "tbl_r2c3": "登录Mynaportal、在便利店打印证明、将卡用作健康保险卡", "pin_note": "反复输入错误PIN码会被锁定；重置须本人到市政府窗口办理。如果遗失卡片，请立即拨打24小时挂失热线：0120-95-0178（日语）或 0120-0178-27（外语）。", "val_h2": "有效期——外国居民的规定", "val_li1": "<strong>永住者、特别永住者以及高度专门职（ii）：</strong>卡的有效期至发行后的第10个生日（发行时未满18岁者至第5个生日）。卡内的电子证书在发行后的第5个生日到期。", "val_li2": "<strong>其他中长期居留者：</strong>卡的有效期仅至<strong>您的在留期限届满日</strong>。", "val_li3": "<strong>更新居留期限并不会自动延长卡的有效期。</strong>收到新的在留卡后，请携带新在留卡和个人编号卡前往市政府窗口更新卡的有效期。可在到期前3个月起办理更新，免费。", "use_h2": "这张卡能为您做什么", "use_li1": "<strong>健康保险卡：</strong>将卡登记为保险卡使用（在诊所读卡器、通过Mynaportal或在市政府窗口办理）。自2024年12月起，纸质健康保险卡已不再新发行。", "use_li2": "<strong>在便利店获取证明：</strong>在便利店打印机上打印您的住民票（juminhyo）和其他证明——比市政府更便宜，营业时间更长。", "use_li3": "<strong>在线政府服务：</strong>登录Mynaportal，并通过e-Tax报税。", "use_li4": "在日本各地均可使用的<strong>带照片身份证</strong>。", "src_h2": "官方来源", "src_li1": "<a href=\"https://www.kojinbango-card.go.jp/en/\">个人编号卡——官方网站（J-LIS）</a>", "src_li2": "<a href=\"https://www.kojinbango-card.go.jp/hpsv/wpmng/assets/pdf/download/pamphlet-for-foreigners-en.pdf\">外国居民信息——官方手册（数字厅／总务省）</a>", "src_note": "本指南是Peakademy编写的通俗摘要，并非政府页面。如本页内容与官方页面有出入，以官方页面为准。", "backlink": "← 全部指南"}, "zh-Hant": {"hero_h1": "個人編號卡（My Number Card）", "hero_sub": "如何取得日本最實用的卡——申請、領取、設定密碼，並保持其有效。", "stamp": "於2026年12月6日根據官方來源核實", "diff_h2": "編號和卡是兩回事", "diff_p": "您的<strong>個人編號（My Number）</strong>是您首次在日本登記住址時自動分配給您的12位數字編號，終身不變。<strong>個人編號卡</strong>是您另外申請的附照片塑膠身分證卡——免費辦理。郵寄送達的紙本通知（個人番号通知書）可以證明您的編號，但它<strong>不是</strong>身分證件。", "steps_h2": "逐步指南", "step1": "<strong>登記您的住址。</strong>辦卡始於住民紀錄。在市政府窗口提交遷入申報後，您的個人編號通知將透過簡易掛號信郵寄到您登記的住址，通常約需2–3週。信中包含申請表、23位申請ID和QR碼。", "step2": "<strong>申請——免費。</strong>任選一種方式：智慧型手機（掃描QR碼）、電腦、支援此功能的證件照自助機、郵寄，或在市政府窗口尋求協助。照片必須是近照（6個月以內）、正面、免冠、無背景。", "step3": "<strong>等待領取通知。</strong>申請後約一個月（因城市而異），交付通知明信片（交付通知書）將送達。上面註明了領取窗口和截止日期。", "step4": "<strong>本人親自領取。</strong>請攜帶領取通知、您的在留卡，以及通知上列出的其他文件。有些城市要求提前預約。在窗口您將設定密碼——請提前想好。", "pw_h2": "領取時設定的兩個密碼", "tbl_h1": "密碼", "tbl_h2": "格式", "tbl_h3": "用途", "tbl_r1c1": "簽名用密碼", "tbl_r1c2": "6–16個字元，大寫字母和數字", "tbl_r1c3": "線上傳送官方文件——e-Tax、線上申請", "tbl_r2c1": "使用者PIN碼", "tbl_r2c2": "4位數字", "tbl_r2c3": "登入Mynaportal、在便利商店列印證明、將卡用作健康保險卡", "pin_note": "反覆輸入錯誤PIN碼會被鎖定；重置須本人到市政府窗口辦理。如果遺失卡片，請立即撥打24小時掛失專線：0120-95-0178（日語）或 0120-0178-27（外語）。", "val_h2": "有效期——外國居民的規定", "val_li1": "<strong>永住者、特別永住者以及高度專門職（ii）：</strong>卡的有效期至發行後的第10個生日（發行時未滿18歲者至第5個生日）。卡內的電子證書在發行後的第5個生日到期。", "val_li2": "<strong>其他中長期居留者：</strong>卡的有效期僅至<strong>您的在留期限屆滿日</strong>。", "val_li3": "<strong>更新居留期限並不會自動延長卡的有效期。</strong>收到新的在留卡後，請攜帶新在留卡和個人編號卡前往市政府窗口更新卡的有效期。可在到期前3個月起辦理更新，免費。", "use_h2": "這張卡能為您做什麼", "use_li1": "<strong>健康保險卡：</strong>將卡登記為保險卡使用（在診所讀卡機、透過Mynaportal或在市政府窗口辦理）。自2024年12月起，紙本健康保險卡已不再新發行。", "use_li2": "<strong>在便利商店取得證明：</strong>在便利商店列印機上列印您的住民票（juminhyo）和其他證明——比市政府更便宜，營業時間更長。", "use_li3": "<strong>線上政府服務：</strong>登入Mynaportal，並透過e-Tax報稅。", "use_li4": "在日本各地均可使用的<strong>附照片身分證</strong>。", "src_h2": "官方來源", "src_li1": "<a href=\"https://www.kojinbango-card.go.jp/en/\">個人編號卡——官方網站（J-LIS）</a>", "src_li2": "<a href=\"https://www.kojinbango-card.go.jp/hpsv/wpmng/assets/pdf/download/pamphlet-for-foreigners-en.pdf\">外國居民資訊——官方手冊（數位廳／總務省）</a>", "src_note": "本指南是Peakademy編寫的通俗摘要，並非政府頁面。如本頁內容與官方頁面有出入，以官方頁面為準。", "backlink": "← 全部指南"}, "vi": {"hero_h1": "Thẻ My Number", "hero_sub": "Cách nhận chiếc thẻ hữu ích nhất của Nhật Bản — đăng ký, nhận thẻ, đặt mã PIN và giữ thẻ luôn hợp lệ.", "stamp": "Đã kiểm tra với các nguồn chính thức vào ngày 6 tháng 12 năm 2026", "diff_h2": "Số và thẻ là hai thứ khác nhau", "diff_p": "<strong>My Number</strong> của bạn là một số gồm 12 chữ số được cấp tự động khi bạn đăng ký địa chỉ lần đầu tại Nhật Bản. Số này theo bạn suốt đời. <strong>Thẻ My Number</strong> là thẻ ID bằng nhựa có ảnh mà bạn đăng ký riêng — miễn phí. Thông báo bằng giấy gửi qua bưu điện (個人番号通知書) chứng minh số của bạn, nhưng nó <strong>không phải</strong> là giấy tờ tùy thân.", "steps_h2": "Từng bước một", "step1": "<strong>Đăng ký địa chỉ của bạn.</strong> Thẻ bắt đầu từ hồ sơ cư trú. Sau khi bạn nộp thông báo chuyển đến tại văn phòng thành phố, thông báo Số cá nhân của bạn sẽ được gửi bằng thư bảo đảm đơn giản tới địa chỉ đã đăng ký, thường trong khoảng 2–3 tuần. Bên trong có mẫu đơn đăng ký, ID đơn đăng ký gồm 23 chữ số và mã QR.", "step2": "<strong>Đăng ký — miễn phí.</strong> Chọn một cách: bằng điện thoại thông minh (quét mã QR), bằng máy tính, tại máy chụp ảnh ID có hỗ trợ, qua đường bưu điện, hoặc với sự trợ giúp tại văn phòng thành phố. Ảnh của bạn phải chụp gần đây (trong vòng 6 tháng), chụp chính diện, không đội mũ, nền trơn.", "step3": "<strong>Chờ thông báo nhận thẻ.</strong> Khoảng một tháng sau khi đăng ký (tùy theo thành phố), một bưu thiếp thông báo cấp thẻ (交付通知書) sẽ được gửi đến. Trên đó ghi văn phòng nhận thẻ và thời hạn nhận.", "step4": "<strong>Tự đến nhận.</strong> Mang theo thông báo nhận thẻ, thẻ cư trú của bạn và các giấy tờ khác được liệt kê trong thông báo. Một số thành phố yêu cầu đặt lịch trước. Tại quầy, bạn sẽ đặt mã PIN — hãy nghĩ sẵn trước khi đi.", "pw_h2": "Hai mật khẩu bạn đặt khi nhận thẻ", "tbl_h1": "Mật khẩu", "tbl_h2": "Định dạng", "tbl_h3": "Dùng để", "tbl_r1c1": "Mật khẩu chữ ký", "tbl_r1c2": "6–16 ký tự, chữ in hoa và số", "tbl_r1c3": "Gửi tài liệu chính thức trực tuyến — e-Tax, đơn đăng ký trực tuyến", "tbl_r2c1": "Mã PIN người dùng", "tbl_r2c2": "4 chữ số", "tbl_r2c3": "Đăng nhập Mynaportal, in giấy chứng nhận tại cửa hàng tiện lợi, dùng thẻ làm thẻ bảo hiểm y tế", "pin_note": "Nhập sai mã PIN nhiều lần sẽ bị khóa; việc đặt lại được thực hiện trực tiếp tại văn phòng thành phố. Nếu làm mất thẻ, hãy gọi ngay đường dây tạm ngưng hoạt động 24 giờ: 0120-95-0178 (tiếng Nhật) hoặc 0120-0178-27 (ngoại ngữ).", "val_h2": "Thời hạn hiệu lực — quy định cho cư dân nước ngoài", "val_li1": "<strong>Thường trú nhân, thường trú nhân đặc biệt và Chuyên gia tay nghề cao (ii):</strong> thẻ có hiệu lực đến sinh nhật lần thứ 10 sau khi cấp (sinh nhật lần thứ 5 nếu bạn dưới 18 tuổi khi được cấp). Chứng thư điện tử bên trong thẻ hết hạn vào sinh nhật lần thứ 5 sau khi cấp.", "val_li2": "<strong>Các cư dân trung và dài hạn khác:</strong> thẻ chỉ có hiệu lực đến <strong>ngày hết hạn thời gian lưu trú của bạn</strong>.", "val_li3": "<strong>Gia hạn thời gian lưu trú KHÔNG tự động gia hạn thẻ.</strong> Sau khi nhận thẻ cư trú mới, hãy mang thẻ đó cùng Thẻ My Number đến văn phòng thành phố để cập nhật ngày hết hạn của thẻ. Có thể gia hạn từ 3 tháng trước khi hết hạn và miễn phí.", "use_h2": "Thẻ này làm được gì cho bạn", "use_li1": "<strong>Thẻ bảo hiểm y tế:</strong> đăng ký thẻ để sử dụng bảo hiểm (tại máy đọc thẻ ở phòng khám, qua Mynaportal, hoặc tại văn phòng thành phố). Kể từ tháng 12 năm 2024, thẻ bảo hiểm y tế bằng giấy mới không còn được cấp nữa.", "use_li2": "<strong>Giấy chứng nhận tại cửa hàng tiện lợi:</strong> in giấy chứng nhận cư trú (juminhyo) và các giấy chứng nhận khác tại máy in của cửa hàng tiện lợi — rẻ hơn và mở cửa lâu hơn tòa thị chính.", "use_li3": "<strong>Dịch vụ chính phủ trực tuyến:</strong> đăng nhập Mynaportal và khai thuế bằng e-Tax.", "use_li4": "<strong>Giấy tờ tùy thân có ảnh</strong> được chấp nhận trên khắp Nhật Bản.", "src_h2": "Nguồn chính thức", "src_li1": "<a href=\"https://www.kojinbango-card.go.jp/en/\">Thẻ Số cá nhân — trang web chính thức (J-LIS)</a>", "src_li2": "<a href=\"https://www.kojinbango-card.go.jp/hpsv/wpmng/assets/pdf/download/pamphlet-for-foreigners-en.pdf\">Thông tin cho cư dân nước ngoài — tờ rơi chính thức (Cơ quan Kỹ thuật số / MIC)</a>", "src_note": "Hướng dẫn này là bản tóm tắt bằng ngôn ngữ dễ hiểu của Peakademy, không phải trang của chính phủ. Nếu nội dung tại đây khác với trang chính thức, trang chính thức là đúng.", "backlink": "← Tất cả hướng dẫn"}, "ko": {"hero_h1": "마이넘버 카드", "hero_sub": "일본에서 가장 유용한 카드를 받는 방법 — 신청, 수령, 비밀번호 설정, 그리고 유효하게 유지하기.", "stamp": "2026년 12월 6일 공식 출처로 확인함", "diff_h2": "번호와 카드는 서로 다른 것입니다", "diff_p": "귀하의 <strong>마이넘버</strong>는 일본에서 처음 주소를 등록할 때 자동으로 부여되는 12자리 숫자입니다. 평생 바뀌지 않습니다. <strong>마이넘버 카드</strong>는 별도로 신청하는 사진이 있는 플라스틱 신분증 카드로, 발급은 무료입니다. 우편으로 도착하는 종이 통지(個人番号通知書)는 번호를 증명하지만, 신분증은 <strong>아닙니다</strong>.", "steps_h2": "단계별 안내", "step1": "<strong>주소를 등록하세요.</strong> 카드는 주민 기록에서 시작됩니다. 시청(구청) 창구에서 전입 신고를 하면 개인번호 통지가 간이등기로 등록된 주소로 우송되며, 보통 약 2–3주가 걸립니다. 그 안에는 신청서, 23자리 신청서 ID, QR 코드가 들어 있습니다.", "step2": "<strong>신청 — 무료.</strong> 다음 중 하나를 선택하세요: 스마트폰(QR 코드 스캔), 컴퓨터, 지원하는 증명사진 기계, 우편, 또는 시청 창구의 도움. 사진은 최근(6개월 이내)에 촬영한 것으로, 정면, 모자 없음, 배경 없음이어야 합니다.", "step3": "<strong>수령 통지를 기다리세요.</strong> 신청 후 약 한 달 뒤(시에 따라 다름) 교부 통지 엽서(交付通知書)가 도착합니다. 거기에 수령 창구와 기한이 적혀 있습니다.", "step4": "<strong>본인이 직접 수령하세요.</strong> 교부 통지서, 재류 카드, 통지에 기재된 기타 서류를 지참하세요. 일부 시에서는 사전 예약을 요구합니다. 창구에서 비밀번호를 설정하니 미리 정해 두세요.", "pw_h2": "수령 시 설정하는 두 가지 비밀번호", "tbl_h1": "비밀번호", "tbl_h2": "형식", "tbl_h3": "용도", "tbl_r1c1": "서명용 비밀번호", "tbl_r1c2": "6–16자, 영문 대문자와 숫자", "tbl_r1c3": "공식 문서의 온라인 전송 — e-Tax, 온라인 신청", "tbl_r2c1": "이용자용 비밀번호(PIN)", "tbl_r2c2": "4자리 숫자", "tbl_r2c3": "마이포털 로그인, 편의점에서 증명서 출력, 건강보험증으로 사용", "pin_note": "비밀번호를 반복해서 틀리면 잠깁니다. 재설정은 시청 창구에서 본인이 직접 해야 합니다. 카드를 분실한 경우 24시간 정지 접수 번호로 즉시 전화하세요: 0120-95-0178(일본어) 또는 0120-0178-27(외국어).", "val_h2": "유효기간 — 외국인 주민 규정", "val_li1": "<strong>영주자, 특별영주자, 고도전문직(ii):</strong> 카드의 유효기간은 발급 후 10번째 생일까지입니다(발급 시 18세 미만이면 5번째 생일까지). 카드 안의 전자증명서는 발급 후 5번째 생일에 만료됩니다.", "val_li2": "<strong>그 밖의 중장기 체류자:</strong> 카드의 유효기간은 <strong>재류 기간 만료일</strong>까지만입니다.", "val_li3": "<strong>체류 기간을 갱신해도 카드가 자동으로 연장되지는 않습니다.</strong> 새 재류 카드를 받은 뒤, 재류 카드와 마이넘버 카드를 시청 창구에 가져가 카드의 유효기간을 갱신하세요. 갱신은 만료 3개월 전부터 가능하며 무료입니다.", "use_h2": "이 카드로 할 수 있는 것", "use_li1": "<strong>건강보험증:</strong> 카드를 보험증으로 사용하도록 등록하세요(병원 리더기, 마이포털, 또는 시청 창구에서). 2024년 12월부터 종이 건강보험증은 신규 발급되지 않습니다.", "use_li2": "<strong>편의점에서 증명서 발급:</strong> 편의점 프린터로 주민표(juminhyo) 등 증명서를 출력할 수 있습니다 — 시청보다 저렴하고 더 긴 시간 이용할 수 있습니다.", "use_li3": "<strong>온라인 행정 서비스:</strong> 마이포털에 로그인하고 e-Tax로 세금을 신고할 수 있습니다.", "use_li4": "일본 전역에서 통용되는 <strong>사진 신분증</strong>.", "src_h2": "공식 출처", "src_li1": "<a href=\"https://www.kojinbango-card.go.jp/en/\">개인번호 카드 — 공식 사이트(J-LIS)</a>", "src_li2": "<a href=\"https://www.kojinbango-card.go.jp/hpsv/wpmng/assets/pdf/download/pamphlet-for-foreigners-en.pdf\">외국인 주민을 위한 안내 — 공식 팸플릿(디지털청 / 총무성)</a>", "src_note": "이 가이드는 Peakademy가 작성한 쉬운 요약본으로, 정부 페이지가 아닙니다. 이곳의 내용과 공식 페이지가 다를 경우 공식 페이지가 옳습니다.", "backlink": "← 모든 가이드"}, "tl": {"hero_h1": "My Number Card", "hero_sub": "Paano makuha ang pinakakapaki-pakinabang na card sa Japan — mag-apply, kunin ito, itakda ang iyong mga PIN, at panatilihin itong balido.", "stamp": "Sinuri laban sa mga opisyal na mapagkukunan noong 6 Disyembre 2026", "diff_h2": "Ang numero at ang card ay magkaibang bagay", "diff_p": "Ang iyong <strong>My Number</strong> ay isang 12-digit na numero na awtomatikong ibinibigay sa iyo kapag una mong inirehistro ang iyong address sa Japan. Sa iyo ito habang buhay. Ang <strong>My Number Card</strong> ay ang plastik na photo ID card na ina-apply mo nang hiwalay — libre. Ang papel na abiso na dumarating sa koreo (個人番号通知書) ay nagpapatunay ng iyong numero, ngunit ito ay <strong>hindi</strong> isang dokumento ng pagkakakilanlan.", "steps_h2": "Hakbang-hakbang", "step1": "<strong>Irehistro ang iyong address.</strong> Nagsisimula ang card sa isang resident record. Matapos mong isumite ang iyong moving-in notification sa opisina ng lungsod, ipapadala ang iyong Individual Number notification sa iyong rehistradong address sa pamamagitan ng simple registered mail, karaniwan sa loob ng mga 2–3 linggo. Naglalaman ito ng iyong application form, isang 23-digit na application ID, at isang QR code.", "step2": "<strong>Mag-apply — libre.</strong> Pumili ng isa: sa pamamagitan ng smartphone (i-scan ang QR code), sa pamamagitan ng computer, sa sinusuportahang ID photo booth, sa pamamagitan ng koreo, o sa tulong sa opisina ng lungsod. Ang iyong larawan ay dapat bago (sa loob ng 6 na buwan), nakaharap, walang sumbrero, walang background.", "step3": "<strong>Hintayin ang pickup notice.</strong> Mga isang buwan matapos mag-apply (nag-iiba ayon sa lungsod), darating ang isang issuance notice postcard (交付通知書). Nakasaad dito ang opisina at ang deadline para sa pagkuha.", "step4": "<strong>Kunin ito nang personal.</strong> Dalhin ang pickup notice, ang iyong residence card, at ang iba pang dokumentong nakalista sa notice. Ang ilang lungsod ay humihiling na mag-book ka ng pagbisita nang maaga. Sa counter ay itatakda mo ang iyong mga PIN — pagdesisyunan mo na ang mga ito bago pumunta.", "pw_h2": "Ang dalawang password na itinatakda mo sa pagkuha", "tbl_h1": "Password", "tbl_h2": "Format", "tbl_h3": "Ginagamit para sa", "tbl_r1c1": "Signature password", "tbl_r1c2": "6–16 na character, malalaking titik at mga numero", "tbl_r1c3": "Pagpapadala ng mga opisyal na dokumento online — e-Tax, mga online na aplikasyon", "tbl_r2c1": "User PIN", "tbl_r2c2": "4 na digit", "tbl_r2c3": "Pag-log in sa Mynaportal, pag-print ng mga sertipiko sa convenience store, paggamit ng card bilang health insurance card", "pin_note": "Ang paulit-ulit na maling pag-enter ng PIN ay magla-lock nito; ang pag-reset ay ginagawa nang personal sa opisina ng lungsod. Kung mawala mo ang card, tawagan kaagad ang 24-hour suspension line: 0120-95-0178 (Japanese) o 0120-0178-27 (mga banyagang wika).", "val_h2": "Bisa — ang patakaran para sa mga dayuhang residente", "val_li1": "<strong>Mga permanent resident, special permanent resident, at Highly Skilled Professional (ii):</strong> balido ang card hanggang sa iyong ika-10 kaarawan pagkatapos ng pag-isyu (ika-5 kaarawan kung ikaw ay wala pang 18 taong gulang sa pag-isyu). Ang mga electronic certificate sa loob ay mawawalan ng bisa sa iyong ika-5 kaarawan pagkatapos ng pag-isyu.", "val_li2": "<strong>Iba pang medium- hanggang long-term na residente:</strong> balido lamang ang card hanggang sa <strong>petsa ng pag-expire ng iyong period of stay</strong>.", "val_li3": "<strong>Ang pag-renew ng iyong pananatili ay HINDI awtomatikong nagpapahaba sa card.</strong> Matapos mong matanggap ang bagong residence card, dalhin ito at ang iyong My Number Card sa opisina ng lungsod upang ma-update ang expiry ng card. Maaaring i-renew mula 3 buwan bago mag-expire at libre ito.", "use_h2": "Ano ang magagawa ng card para sa iyo", "use_li1": "<strong>Health insurance card:</strong> irehistro ang card para sa paggamit sa insurance (sa reader ng klinika, sa pamamagitan ng Mynaportal, o sa opisina ng lungsod). Mula Disyembre 2024, hindi na nag-iisyu ng bagong papel na health insurance card.", "use_li2": "<strong>Mga sertipiko sa convenience store:</strong> i-print ang iyong residence certificate (juminhyo) at iba pang sertipiko sa printer ng convenience store — mas mura at mas mahabang oras na bukas kaysa city hall.", "use_li3": "<strong>Mga online na serbisyo ng gobyerno:</strong> mag-log in sa Mynaportal at mag-file ng buwis gamit ang e-Tax.", "use_li4": "<strong>Photo ID</strong> na tinatanggap sa buong Japan.", "src_h2": "Mga opisyal na mapagkukunan", "src_li1": "<a href=\"https://www.kojinbango-card.go.jp/en/\">Individual Number Card — opisyal na site (J-LIS)</a>", "src_li2": "<a href=\"https://www.kojinbango-card.go.jp/hpsv/wpmng/assets/pdf/download/pamphlet-for-foreigners-en.pdf\">Impormasyon para sa mga dayuhang residente — opisyal na pamphlet (Digital Agency / MIC)</a>", "src_note": "Ang gabay na ito ay isang buod sa simpleng wika ng Peakademy, hindi isang pahina ng gobyerno. Kung may anumang bagay dito na naiiba sa opisyal na pahina, ang opisyal na pahina ang tama.", "backlink": "← Lahat ng gabay"}, "ne": {"hero_h1": "My Number Card", "hero_sub": "जापानको सबैभन्दा उपयोगी कार्ड कसरी पाउने — आवेदन दिनुहोस्, लिनुहोस्, आफ्नो PIN सेट गर्नुहोस्, र यसलाई मान्य राख्नुहोस्।", "stamp": "६ डिसेम्बर २०२६ मा आधिकारिक स्रोतहरूसँग जाँच गरिएको", "diff_h2": "नम्बर र कार्ड फरक कुरा हुन्", "diff_p": "तपाईंको <strong>My Number</strong> भनेको तपाईंले जापानमा पहिलो पटक आफ्नो ठेगाना दर्ता गर्दा स्वतः दिइने 12-अङ्कको नम्बर हो। यो जीवनभर तपाईंको हुन्छ। <strong>My Number Card</strong> भनेको तपाईंले छुट्टै आवेदन दिने फोटोसहितको प्लास्टिक परिचय कार्ड हो — निःशुल्क। हुलाकबाट आउने कागजी सूचना (個人番号通知書) ले तपाईंको नम्बर प्रमाणित गर्छ, तर यो परिचयपत्र <strong>होइन</strong>।", "steps_h2": "चरणबद्ध रूपमा", "step1": "<strong>आफ्नो ठेगाना दर्ता गर्नुहोस्।</strong> कार्ड निवासी अभिलेखबाट सुरु हुन्छ। तपाईंले सहर कार्यालयमा बसाइँसराइ सूचना दर्ता गरेपछि, तपाईंको व्यक्तिगत नम्बर सूचना साधारण दर्ता गरिएको हुलाकबाट तपाईंको दर्ता गरिएको ठेगानामा पठाइन्छ, सामान्यतया करिब 2–3 हप्तामा। यसमा तपाईंको आवेदन फारम, 23-अङ्कको आवेदन ID, र QR कोड हुन्छ।", "step2": "<strong>आवेदन दिनुहोस् — निःशुल्क।</strong> एउटा छान्नुहोस्: स्मार्टफोनबाट (QR कोड स्क्यान गरेर), कम्प्युटरबाट, समर्थित ID फोटो बुथमा, हुलाकबाट, वा सहर कार्यालयमा सहयोग लिएर। तपाईंको फोटो हालसालैको (6 महिनाभित्रको), अगाडिबाट खिचिएको, टोपी नलगाएको, सादा पृष्ठभूमिको हुनुपर्छ।", "step3": "<strong>लिने सूचनाको प्रतीक्षा गर्नुहोस्।</strong> आवेदन दिएको करिब एक महिनापछि (सहर अनुसार फरक हुन्छ), जारी सूचना पोस्टकार्ड (交付通知書) आउँछ। यसमा कार्यालय र लिने अन्तिम मिति उल्लेख हुन्छ।", "step4": "<strong>आफैँ गएर लिनुहोस्।</strong> लिने सूचना, तपाईंको निवास कार्ड, र सूचनामा सूचीबद्ध अन्य कागजातहरू ल्याउनुहोस्। केही सहरहरूले अग्रिम बुकिङ गर्न भन्छन्। काउन्टरमा तपाईंले आफ्नो PIN सेट गर्नुहुन्छ — जानुअघि नै निर्णय गर्नुहोस्।", "pw_h2": "लिँदा सेट गर्ने दुई पासवर्डहरू", "tbl_h1": "पासवर्ड", "tbl_h2": "ढाँचा", "tbl_h3": "प्रयोग", "tbl_r1c1": "हस्ताक्षर पासवर्ड", "tbl_r1c2": "6–16 अक्षर, ठूला अक्षर र सङ्ख्याहरू", "tbl_r1c3": "आधिकारिक कागजातहरू अनलाइन पठाउने — e-Tax, अनलाइन आवेदनहरू", "tbl_r2c1": "प्रयोगकर्ता PIN", "tbl_r2c2": "4 अङ्क", "tbl_r2c3": "Mynaportal मा लग इन गर्ने, सुविधा स्टोरमा प्रमाणपत्र छाप्ने, कार्डलाई स्वास्थ्य बीमा कार्डको रूपमा प्रयोग गर्ने", "pin_note": "PIN बारम्बार गलत हालेमा यो लक हुन्छ; रिसेट सहर कार्यालयमा आफैँ उपस्थित भएर गरिन्छ। कार्ड हरायो भने, तुरुन्तै 24-घण्टा निलम्बन लाइनमा फोन गर्नुहोस्: 0120-95-0178 (जापानी) वा 0120-0178-27 (विदेशी भाषाहरू)।", "val_h2": "मान्यता — विदेशी निवासी नियम", "val_li1": "<strong>स्थायी निवासी, विशेष स्थायी निवासी, र Highly Skilled Professional (ii):</strong> कार्ड जारी भएको 10औँ जन्मदिनसम्म मान्य हुन्छ (जारी हुँदा 18 वर्षमुनि भए 5औँ जन्मदिनसम्म)। भित्रका इलेक्ट्रोनिक प्रमाणपत्रहरू जारी भएको 5औँ जन्मदिनमा सकिन्छन्।", "val_li2": "<strong>अन्य मध्यमदेखि दीर्घकालीन निवासीहरू:</strong> कार्ड तपाईंको <strong>बसोबास अवधिको म्याद सकिने मिति</strong>सम्म मात्र मान्य हुन्छ।", "val_li3": "<strong>बसोबास नवीकरण गर्दा कार्ड स्वतः लम्बिँदैन।</strong> नयाँ निवास कार्ड पाएपछि, त्यसलाई र आफ्नो My Number Card लाई सहर कार्यालयमा लैजानुहोस् र कार्डको म्याद अद्यावधिक गराउनुहोस्। नवीकरण म्याद सकिनुभन्दा 3 महिना अगाडिदेखि गर्न सकिन्छ र निःशुल्क छ।", "use_h2": "कार्डले तपाईंका लागि के गर्छ", "use_li1": "<strong>स्वास्थ्य बीमा कार्ड:</strong> कार्डलाई बीमा प्रयोगका लागि दर्ता गर्नुहोस् (क्लिनिकको रिडरमा, Mynaportal मार्फत, वा सहर कार्यालयमा)। डिसेम्बर 2024 देखि, नयाँ कागजी स्वास्थ्य बीमा कार्डहरू जारी गरिँदैनन्।", "use_li2": "<strong>सुविधा स्टोरमा प्रमाणपत्रहरू:</strong> सुविधा स्टोरको प्रिन्टरमा आफ्नो निवास प्रमाणपत्र (juminhyo) र अन्य प्रमाणपत्रहरू छाप्नुहोस् — सहर हल्लभन्दा सस्तो र लामो समय खुला।", "use_li3": "<strong>अनलाइन सरकारी सेवाहरू:</strong> Mynaportal मा लग इन गर्नुहोस् र e-Tax बाट कर दाखिला गर्नुहोस्।", "use_li4": "जापानभर स्वीकार गरिने <strong>फोटो परिचयपत्र</strong>।", "src_h2": "आधिकारिक स्रोतहरू", "src_li1": "<a href=\"https://www.kojinbango-card.go.jp/en/\">व्यक्तिगत नम्बर कार्ड — आधिकारिक साइट (J-LIS)</a>", "src_li2": "<a href=\"https://www.kojinbango-card.go.jp/hpsv/wpmng/assets/pdf/download/pamphlet-for-foreigners-en.pdf\">विदेशी निवासीहरूका लागि जानकारी — आधिकारिक पुस्तिका (Digital Agency / MIC)</a>", "src_note": "यो गाइड Peakademy द्वारा तयार गरिएको सरल भाषाको सारांश हो, सरकारी पृष्ठ होइन। यहाँको कुनै कुरा आधिकारिक पृष्ठसँग फरक भएमा, आधिकारिक पृष्ठ नै सही हुन्छ।", "backlink": "← सबै गाइडहरू"}, "id": {"hero_h1": "Kartu My Number", "hero_sub": "Cara mendapatkan kartu paling berguna di Jepang — mengajukan, mengambilnya, mengatur PIN Anda, dan menjaganya tetap berlaku.", "stamp": "Diperiksa terhadap sumber resmi pada 6 Desember 2026", "diff_h2": "Nomor dan kartu adalah dua hal yang berbeda", "diff_p": "<strong>My Number</strong> Anda adalah nomor 12 digit yang diberikan secara otomatis saat Anda pertama kali mendaftarkan alamat Anda di Jepang. Nomor itu milik Anda seumur hidup. <strong>Kartu My Number</strong> adalah kartu identitas plastik berfoto yang Anda ajukan secara terpisah — gratis. Pemberitahuan kertas yang tiba melalui pos (個人番号通知書) membuktikan nomor Anda, tetapi itu <strong>bukan</strong> dokumen identitas.", "steps_h2": "Langkah demi langkah", "step1": "<strong>Daftarkan alamat Anda.</strong> Kartu dimulai dari catatan penduduk. Setelah Anda mengajukan pemberitahuan pindah masuk di kantor kota, pemberitahuan Nomor Individu Anda dikirim ke alamat terdaftar Anda melalui pos tercatat sederhana, biasanya dalam waktu sekitar 2–3 minggu. Di dalamnya terdapat formulir aplikasi Anda, ID aplikasi 23 digit, dan kode QR.", "step2": "<strong>Ajukan — gratis.</strong> Pilih salah satu: melalui ponsel pintar (pindai kode QR), melalui komputer, di bilik foto ID yang didukung, melalui pos, atau dengan bantuan di kantor kota. Foto Anda harus terbaru (dalam 6 bulan terakhir), menghadap ke depan, tanpa topi, latar belakang polos.", "step3": "<strong>Tunggu pemberitahuan pengambilan.</strong> Sekitar satu bulan setelah mengajukan (berbeda-beda menurut kota), kartu pos pemberitahuan penerbitan (交付通知書) akan tiba. Di dalamnya tercantum kantor dan batas waktu pengambilan.", "step4": "<strong>Ambil sendiri.</strong> Bawa pemberitahuan pengambilan, kartu residensi Anda, dan dokumen lain yang tercantum dalam pemberitahuan. Beberapa kota meminta Anda memesan kunjungan terlebih dahulu. Di loket Anda akan mengatur PIN Anda — putuskan sebelum Anda pergi.", "pw_h2": "Dua kata sandi yang Anda atur saat pengambilan", "tbl_h1": "Kata sandi", "tbl_h2": "Format", "tbl_h3": "Digunakan untuk", "tbl_r1c1": "Kata sandi tanda tangan", "tbl_r1c2": "6–16 karakter, huruf besar dan angka", "tbl_r1c3": "Mengirim dokumen resmi secara online — e-Tax, aplikasi online", "tbl_r2c1": "PIN pengguna", "tbl_r2c2": "4 digit", "tbl_r2c3": "Masuk ke Mynaportal, mencetak sertifikat di toko serba ada, menggunakan kartu sebagai kartu asuransi kesehatan", "pin_note": "Memasukkan PIN yang salah berulang kali akan menguncinya; pengaturan ulang dilakukan secara langsung di kantor kota. Jika Anda kehilangan kartu, segera hubungi saluran penangguhan 24 jam: 0120-95-0178 (bahasa Jepang) atau 0120-0178-27 (bahasa asing).", "val_h2": "Masa berlaku — aturan untuk penduduk asing", "val_li1": "<strong>Penduduk tetap, penduduk tetap khusus, dan Highly Skilled Professional (ii):</strong> kartu berlaku hingga ulang tahun ke-10 Anda setelah penerbitan (ulang tahun ke-5 jika Anda berusia di bawah 18 tahun saat diterbitkan). Sertifikat elektronik di dalamnya kedaluwarsa pada ulang tahun ke-5 Anda setelah penerbitan.", "val_li2": "<strong>Penduduk jangka menengah hingga panjang lainnya:</strong> kartu hanya berlaku hingga <strong>tanggal kedaluwarsa masa tinggal Anda</strong>.", "val_li3": "<strong>Memperpanjang masa tinggal Anda TIDAK memperpanjang kartu secara otomatis.</strong> Setelah Anda menerima kartu residensi baru, bawa kartu tersebut dan Kartu My Number Anda ke kantor kota untuk memperbarui masa berlaku kartu. Perpanjangan dapat dilakukan mulai 3 bulan sebelum kedaluwarsa dan gratis.", "use_h2": "Apa yang dapat dilakukan kartu ini untuk Anda", "use_li1": "<strong>Kartu asuransi kesehatan:</strong> daftarkan kartu untuk penggunaan asuransi (di pembaca kartu klinik, melalui Mynaportal, atau di kantor kota). Sejak Desember 2024, kartu asuransi kesehatan kertas baru tidak lagi diterbitkan.", "use_li2": "<strong>Sertifikat di toko serba ada:</strong> cetak sertifikat residensi Anda (juminhyo) dan sertifikat lainnya di printer toko serba ada — lebih murah dan buka lebih lama daripada balai kota.", "use_li3": "<strong>Layanan pemerintah online:</strong> masuk ke Mynaportal dan laporkan pajak dengan e-Tax.", "use_li4": "<strong>Tanda pengenal berfoto</strong> yang diterima di seluruh Jepang.", "src_h2": "Sumber resmi", "src_li1": "<a href=\"https://www.kojinbango-card.go.jp/en/\">Kartu Nomor Individu — situs resmi (J-LIS)</a>", "src_li2": "<a href=\"https://www.kojinbango-card.go.jp/hpsv/wpmng/assets/pdf/download/pamphlet-for-foreigners-en.pdf\">Informasi untuk penduduk asing — pamflet resmi (Digital Agency / MIC)</a>", "src_note": "Panduan ini adalah ringkasan berbahasa sederhana oleh Peakademy, bukan halaman pemerintah. Jika ada sesuatu di sini yang berbeda dari halaman resmi, halaman resmilah yang benar.", "backlink": "← Semua panduan"}, "pt": {"hero_h1": "Cartão My Number", "hero_sub": "Como obter o cartão mais útil do Japão — solicitar, retirá-lo, definir os seus PINs e mantê-lo válido.", "stamp": "Verificado em fontes oficiais em 6 de dezembro de 2026", "diff_h2": "O número e o cartão são coisas diferentes", "diff_p": "O seu <strong>My Number</strong> é um número de 12 dígitos atribuído automaticamente quando regista o seu endereço pela primeira vez no Japão. É seu para toda a vida. O <strong>Cartão My Number</strong> é o cartão de identificação de plástico com fotografia que solicita separadamente — gratuitamente. A notificação em papel que chega pelo correio (個人番号通知書) comprova o seu número, mas <strong>não</strong> é um documento de identificação.", "steps_h2": "Passo a passo", "step1": "<strong>Registe o seu endereço.</strong> O cartão começa com um registo de residente. Depois de apresentar a sua notificação de mudança na câmara municipal, a sua notificação de Número Individual é enviada para o seu endereço registado por correio registado simples, normalmente em cerca de 2–3 semanas. Contém o seu formulário de candidatura, um ID de candidatura de 23 dígitos e um código QR.", "step2": "<strong>Solicite — grátis.</strong> Escolha uma opção: por smartphone (leia o código QR), por computador, numa cabine fotográfica de identificação compatível, por correio, ou com ajuda na câmara municipal. A sua fotografia deve ser recente (dos últimos 6 meses), de frente, sem chapéu, com fundo liso.", "step3": "<strong>Aguarde o aviso de levantamento.</strong> Cerca de um mês após a solicitação (varia consoante a cidade), chega um postal de aviso de emissão (交付通知書). Indica o balcão e o prazo para o levantamento.", "step4": "<strong>Levante pessoalmente.</strong> Traga o aviso de levantamento, o seu cartão de residência e os outros documentos indicados no aviso. Algumas cidades pedem que marque a visita com antecedência. No balcão, define os seus PINs — decida-os antes de ir.", "pw_h2": "As duas palavras-passe que define no levantamento", "tbl_h1": "Palavra-passe", "tbl_h2": "Formato", "tbl_h3": "Utilizada para", "tbl_r1c1": "Palavra-passe de assinatura", "tbl_r1c2": "6–16 caracteres, letras maiúsculas e números", "tbl_r1c3": "Enviar documentos oficiais online — e-Tax, candidaturas online", "tbl_r2c1": "PIN do utilizador", "tbl_r2c2": "4 dígitos", "tbl_r2c3": "Iniciar sessão no Mynaportal, imprimir certificados em lojas de conveniência, usar o cartão como cartão de seguro de saúde", "pin_note": "Introduzir um PIN errado repetidamente bloqueia-o; a reposição é feita pessoalmente na câmara municipal. Se perder o cartão, ligue imediatamente para a linha de suspensão de 24 horas: 0120-95-0178 (japonês) ou 0120-0178-27 (línguas estrangeiras).", "val_h2": "Validade — a regra para residentes estrangeiros", "val_li1": "<strong>Residentes permanentes, residentes permanentes especiais e Highly Skilled Professional (ii):</strong> o cartão é válido até ao seu 10.º aniversário após a emissão (5.º aniversário se tinha menos de 18 anos na emissão). Os certificados eletrónicos no seu interior expiram no seu 5.º aniversário após a emissão.", "val_li2": "<strong>Outros residentes de médio a longo prazo:</strong> o cartão só é válido até à <strong>data de expiração do seu período de permanência</strong>.", "val_li3": "<strong>Renovar a sua permanência NÃO prolonga o cartão automaticamente.</strong> Depois de receber um novo cartão de residência, leve-o juntamente com o seu Cartão My Number à câmara municipal para atualizar a validade do cartão. A renovação pode ser feita a partir de 3 meses antes da expiração e é gratuita.", "use_h2": "O que o cartão faz por si", "use_li1": "<strong>Cartão de seguro de saúde:</strong> registe o cartão para utilização no seguro (no leitor de uma clínica, através do Mynaportal, ou na câmara municipal). Desde dezembro de 2024, já não são emitidos novos cartões de seguro de saúde em papel.", "use_li2": "<strong>Certificados em lojas de conveniência:</strong> imprima o seu certificado de residência (juminhyo) e outros certificados numa impressora de loja de conveniência — mais barato e com horários mais longos do que a câmara municipal.", "use_li3": "<strong>Serviços governamentais online:</strong> inicie sessão no Mynaportal e entregue impostos com o e-Tax.", "use_li4": "<strong>Identificação com fotografia</strong> aceite em todo o Japão.", "src_h2": "Fontes oficiais", "src_li1": "<a href=\"https://www.kojinbango-card.go.jp/en/\">Cartão de Número Individual — site oficial (J-LIS)</a>", "src_li2": "<a href=\"https://www.kojinbango-card.go.jp/hpsv/wpmng/assets/pdf/download/pamphlet-for-foreigners-en.pdf\">Informações para residentes estrangeiros — panfleto oficial (Digital Agency / MIC)</a>", "src_note": "Este guia é um resumo em linguagem simples da Peakademy, não uma página governamental. Se algo aqui diferir de uma página oficial, a página oficial é a correta.", "backlink": "← Todos os guias"}, "my": {"hero_h1": "My Number Card", "hero_sub": "ဂျပန်နိုင်ငံ၏ အသုံးအဝင်ဆုံး ကတ်ကို မည်သို့ရယူရမည်နည်း — လျှောက်ထားပါ၊ ထုတ်ယူပါ၊ သင်၏ PIN များ သတ်မှတ်ပါ၊ နှင့် သက်တမ်းရှိနေအောင် ထိန်းသိမ်းပါ။", "stamp": "၂၀၂၆ ခုနှစ် ဒီဇင်ဘာ ၆ ရက်တွင် တရားဝင်ရင်းမြစ်များနှင့် တိုက်ဆိုင်စစ်ဆေးထားသည်", "diff_h2": "နံပါတ်နှင့် ကတ်သည် မတူညီသော အရာများ ဖြစ်သည်", "diff_p": "သင်၏ <strong>My Number</strong> သည် ဂျပန်နိုင်ငံတွင် သင့်လိပ်စာကို ပထမဆုံးမှတ်ပုံတင်သောအခါ အလိုအလျောက် သတ်မှတ်ပေးသော ဂဏန်း 12 လုံးပါ နံပါတ်တစ်ခု ဖြစ်သည်။ ၎င်းသည် တစ်သက်တာ သင့်အတွက်ဖြစ်သည်။ <strong>My Number Card</strong> သည် သင် သီးခြားလျှောက်ထားရသော ဓာတ်ပုံပါ ပလတ်စတစ် ID ကတ်ဖြစ်ပြီး — အခမဲ့ဖြစ်သည်။ စာတိုက်မှ ရောက်လာသော စာရွက်အကြောင်းကြားစာ (個人番号通知書) သည် သင့်နံပါတ်ကို အတည်ပြုပေးသော်လည်း ၎င်းသည် ID စာရွက်စာတမ်း <strong>မဟုတ်ပါ</strong>။", "steps_h2": "အဆင့်ဆင့်", "step1": "<strong>သင့်လိပ်စာကို မှတ်ပုံတင်ပါ။</strong> ကတ်သည် နေထိုင်သူမှတ်တမ်းမှ စတင်သည်။ မြို့ရုံးတွင် ပြောင်းရွှေ့ဝင်ရောက်ကြောင်း အကြောင်းကြားစာ တင်သွင်းပြီးနောက်၊ သင်၏ တစ်ဦးချင်းနံပါတ် အကြောင်းကြားစာကို သာမန်မှတ်ပုံတင်စာဖြင့် သင့်မှတ်ပုံတင်ထားသော လိပ်စာသို့ ပေးပို့မည်ဖြစ်ပြီး၊ ပုံမှန်အားဖြင့် 2–3 ပတ်ခန့် ကြာသည်။ ၎င်းတွင် သင်၏ လျှောက်လွှာပုံစံ၊ ဂဏန်း 23 လုံးပါ လျှောက်လွှာ ID နှင့် QR ကုဒ်တို့ ပါဝင်သည်။", "step2": "<strong>လျှောက်ထားပါ — အခမဲ့။</strong> တစ်ခုရွေးပါ- စမတ်ဖုန်းဖြင့် (QR ကုဒ်ကို စကင်ဖတ်ပါ)၊ ကွန်ပျူတာဖြင့်၊ ပံ့ပိုးထားသော ID ဓာတ်ပုံဆိုင်ခန်းတွင်၊ စာတိုက်ဖြင့်၊ သို့မဟုတ် မြို့ရုံးတွင် အကူအညီဖြင့်။ သင့်ဓာတ်ပုံသည် မကြာသေးမီက (6 လအတွင်း) ရိုက်ထားသော၊ ရှေ့တည့်တည့်မျက်နှာ၊ ဦးထုပ်မပါ၊ နောက်ခံအလွတ်ဖြစ်ရမည်။", "step3": "<strong>ထုတ်ယူရန် အကြောင်းကြားစာကို စောင့်ပါ။</strong> လျှောက်ထားပြီး တစ်လခန့်အကြာတွင် (မြို့အလိုက် ကွဲပြားသည်)၊ ထုတ်ပေးကြောင်း အကြောင်းကြား ပို့စကတ် (交付通知書) ရောက်လာမည်။ ၎င်းတွင် ရုံးနှင့် ထုတ်ယူရန် နောက်ဆုံးရက် ဖော်ပြထားသည်။", "step4": "<strong>ကိုယ်တိုင် သွားထုတ်ပါ။</strong> ထုတ်ယူရန် အကြောင်းကြားစာ၊ သင်၏ နေထိုင်ခွင့်ကတ်နှင့် အကြောင်းကြားစာတွင် ဖော်ပြထားသော အခြားစာရွက်စာတမ်းများ ယူဆောင်လာပါ။ အချို့မြို့များသည် ကြိုတင်ဘိုကင်လုပ်ရန် တောင်းဆိုသည်။ ကောင်တာတွင် သင်၏ PIN များကို သတ်မှတ်ရမည်ဖြစ်သောကြောင့် — မသွားမီ ဆုံးဖြတ်ထားပါ။", "pw_h2": "ထုတ်ယူချိန်တွင် သတ်မှတ်ရသော စကားဝှက် နှစ်ခု", "tbl_h1": "စကားဝှက်", "tbl_h2": "ပုံစံ", "tbl_h3": "အသုံးပြုရန်", "tbl_r1c1": "လက်မှတ် စကားဝှက်", "tbl_r1c2": "အက္ခရာ 6–16 လုံး၊ အက္ခရာအကြီးနှင့် ဂဏန်းများ", "tbl_r1c3": "တရားဝင်စာရွက်စာတမ်းများကို အွန်လိုင်းမှ ပေးပို့ခြင်း — e-Tax၊ အွန်လိုင်း လျှောက်လွှာများ", "tbl_r2c1": "အသုံးပြုသူ PIN", "tbl_r2c2": "ဂဏန်း 4 လုံး", "tbl_r2c3": "Mynaportal သို့ လော့ဂ်အင်ဝင်ခြင်း၊ အဆင်ပြေဆိုင်များတွင် လက်မှတ်များ ပုံနှိပ်ခြင်း၊ ကတ်ကို ကျန်းမာရေးအာခံကတ်အဖြစ် အသုံးပြုခြင်း", "pin_note": "PIN ကို ထပ်ခါတလဲလဲ မှားယွင်းစွာ ရိုက်ထည့်ပါက လော့ခ်ကျသွားမည်ဖြစ်ပြီး၊ ပြန်လည်သတ်မှတ်ခြင်းကို မြို့ရုံးတွင် ကိုယ်တိုင်လုပ်ဆောင်ရသည်။ ကတ်ပျောက်သွားပါက 24 နာရီ ဆိုင်းငံ့လိုင်းသို့ ချက်ချင်းဖုန်းဆက်ပါ- 0120-95-0178 (ဂျပန်) သို့မဟုတ် 0120-0178-27 (နိုင်ငံခြားဘာသာစကားများ)။", "val_h2": "သက်တမ်း — နိုင်ငံခြားနေထိုင်သူများအတွက် စည်းမျဉ်း", "val_li1": "<strong>အမြဲတမ်းနေထိုင်သူများ၊ အထူးအမြဲတမ်းနေထိုင်သူများနှင့် Highly Skilled Professional (ii):</strong> ကတ်သည် ထုတ်ပေးပြီးနောက် 10 နှစ်မြောက် မွေးနေ့အထိ သက်တမ်းရှိသည် (ထုတ်ပေးချိန်တွင် 18 နှစ်အောက်ဖြစ်ပါက 5 နှစ်မြောက် မွေးနေ့အထိ)။ အထဲရှိ အီလက်ထရွန်နစ် လက်မှတ်များသည် ထုတ်ပေးပြီးနောက် 5 နှစ်မြောက် မွေးနေ့တွင် သက်တမ်းကုန်သည်။", "val_li2": "<strong>အခြား အလယ်အလတ်မှ ရေရှည်နေထိုင်သူများ:</strong> ကတ်သည် သင်၏ <strong>နေထိုင်ခွင့် ကာလ ကုန်ဆုံးရက်</strong> အထိသာ သက်တမ်းရှိသည်။", "val_li3": "<strong>နေထိုင်ခွင့်ကို သက်တမ်းတိုးခြင်းသည် ကတ်ကို အလိုအလျောက် သက်တမ်းမတိုးပေးပါ။</strong> နေထိုင်ခွင့်ကတ် အသစ်ရရှိပြီးနောက်၊ ၎င်းနှင့် သင်၏ My Number Card ကို မြို့ရုံးသို့ ယူဆောင်သွားပြီး ကတ်၏ သက်တမ်းကို အပ်ဒိတ်လုပ်ပါ။ သက်တမ်းတိုးခြင်းကို သက်တမ်းမကုန်မီ 3 လ အလိုမှ စတင်လုပ်နိုင်ပြီး အခမဲ့ဖြစ်သည်။", "use_h2": "ကတ်က သင့်အတွက် ဘာလုပ်ပေးနိုင်သနည်း", "use_li1": "<strong>ကျန်းမာရေးအာခံကတ်:</strong> ကတ်ကို အာခံအသုံးပြုရန် မှတ်ပုံတင်ပါ (ဆေးခန်း ရီဒါတွင်၊ Mynaportal မှတစ်ဆင့်၊ သို့မဟုတ် မြို့ရုံးတွင်)။ 2024 ဒီဇင်ဘာမှစ၍ စာရွက်ကျန်းမာရေးအာခံကတ် အသစ်များ ထုတ်မပေးတော့ပါ။", "use_li2": "<strong>အဆင်ပြေဆိုင်များတွင် လက်မှတ်များ:</strong> သင်၏ နေထိုင်ခွင့်လက်မှတ် (juminhyo) နှင့် အခြားလက်မှတ်များကို အဆင်ပြေဆိုင် ပရင်တာတွင် ပုံနှိပ်ပါ — မြို့ရုံးထက် စျေးသက်သာပြီး ဖွင့်ချိန် ပိုရှည်သည်။", "use_li3": "<strong>အွန်လိုင်း အစိုးရဝန်ဆောင်မှုများ:</strong> Mynaportal သို့ လော့ဂ်အင်ဝင်ပြီး e-Tax ဖြင့် အခွန်တင်သွင်းပါ။", "use_li4": "ဂျပန်နိုင်ငံတစ်ဝှမ်း လက်ခံသော <strong>ဓာတ်ပုံ ID</strong>။", "src_h2": "တရားဝင်ရင်းမြစ်များ", "src_li1": "<a href=\"https://www.kojinbango-card.go.jp/en/\">တစ်ဦးချင်းနံပါတ်ကတ် — တရားဝင်ဆိုက် (J-LIS)</a>", "src_li2": "<a href=\"https://www.kojinbango-card.go.jp/hpsv/wpmng/assets/pdf/download/pamphlet-for-foreigners-en.pdf\">နိုင်ငံခြားနေထိုင်သူများအတွက် အချက်အလက် — တရားဝင် လက်ကမ်းစာစောင် (Digital Agency / MIC)</a>", "src_note": "ဤလမ်းညွှန်သည် Peakademy ၏ ရိုးရှင်းသောဘာသာစကားဖြင့် အကျဉ်းချုပ်ဖြစ်ပြီး အစိုးရစာမျက်နှာ မဟုတ်ပါ။ ဤနေရာရှိ အရာတစ်ခုခုသည် တရားဝင်စာမျက်နှာနှင့် ကွဲလွဲပါက တရားဝင်စာမျက်နှာက မှန်ကန်သည်။", "backlink": "← လမ်းညွှန်အားလုံး"}, "si": {"hero_h1": "My Number Card", "hero_sub": "ජපානයේ වඩාත්ම ප්‍රයෝජනවත් කාඩ්පත ලබා ගන්නා ආකාරය — අයදුම් කරන්න, එය ලබා ගන්න, ඔබේ PIN සකසන්න, සහ එය වලංගුව තබා ගන්න.", "stamp": "2026 දෙසැම්බර් 6 වන දින නිල මූලාශ්‍ර සමඟ පරීක්ෂා කරන ලදී", "diff_h2": "අංකය සහ කාඩ්පත යනු වෙනස් දේවල් දෙකකි", "diff_p": "ඔබේ <strong>My Number</strong> යනු ඔබ ජපානයේ ඔබේ ලිපිනය පළමු වරට ලියාපදිංචි කරන විට ස්වයංක්‍රීයව ඔබට පවරනු ලබන ඉලක්කම් 12 ක අංකයකි. එය ජීවිත කාලය පුරාම ඔබේය. <strong>My Number Card</strong> යනු ඔබ වෙනම අයදුම් කරන ඡායාරූප හැඳුනුම්පත් ප්ලාස්ටික් කාඩ්පතයි — නොමිලේ. තැපෑලෙන් ලැබෙන කඩදාසි දැන්වීම (個人番号通知書) ඔබේ අංකය සනාථ කරයි, නමුත් එය හැඳුනුම් ලේඛනයක් <strong>නොවේ</strong>.", "steps_h2": "පියවරෙන් පියවර", "step1": "<strong>ඔබේ ලිපිනය ලියාපදිංචි කරන්න.</strong> කාඩ්පත ආරම්භ වන්නේ පදිංචි වාර්තාවකින්. ඔබ නගර කාර්යාලයේ ඔබේ පදිංචියට පැමිණීමේ දැන්වීම ගොනු කළ පසු, ඔබේ පුද්ගල අංක දැන්වීම සරල ලියාපදිංචි තැපෑලෙන් ඔබේ ලියාපදිංචි ලිපිනයට එවනු ලැබේ, සාමාන්‍යයෙන් සති 2–3 ක් පමණ තුළ. එහි ඔබේ අයදුම්පත, ඉලක්කම් 23 ක අයදුම්පත් ID එකක්, සහ QR කේතයක් අඩංගු වේ.", "step2": "<strong>අයදුම් කරන්න — නොමිලේ.</strong> එකක් තෝරන්න: ස්මාර්ට්ෆෝනයෙන් (QR කේතය ස්කෑන් කරන්න), පරිගණකයෙන්, සහාය දක්වන ID ඡායාරූප කුටියකින්, තැපෑලෙන්, හෝ නගර කාර්යාලයේ සහාය ඇතිව. ඔබේ ඡායාරූපය මෑතකදී ගත් එකක් විය යුතුය (මාස 6 ක් ඇතුළත), ඉදිරිපසින්, තොප්පියක් නැතිව, සරල පසුබිමක් සහිතව.", "step3": "<strong>ලබා ගැනීමේ දැන්වීම එනතෙක් රැඳී සිටින්න.</strong> අයදුම් කර මාසයක් පමණ ගත වූ පසු (නගරය අනුව වෙනස් වේ), නිකුත් කිරීමේ දැන්වීම් තැපැල්පතක් (交付通知書) ලැබේ. එහි කාර්යාලය සහ ලබා ගැනීමේ අවසාන දිනය සඳහන් වේ.", "step4": "<strong>ස්වයංවම පැමිණ ලබා ගන්න.</strong> ලබා ගැනීමේ දැන්වීම, ඔබේ පදිංචි කාඩ්පත, සහ දැන්වීමේ ලැයිස්තුගත කර ඇති අනෙකුත් ලේඛන රැගෙන එන්න. සමහර නගර ඔබෙන් කලින් වෙන් කිරීමක් ඉල්ලා සිටියි. කවුන්ටරයේදී ඔබ ඔබේ PIN සකසනු ඇත — යාමට පෙර ඒවා තීරණය කරන්න.", "pw_h2": "ලබා ගැනීමේදී ඔබ සකසන මුරපද දෙක", "tbl_h1": "මුරපදය", "tbl_h2": "ආකෘතිය", "tbl_h3": "භාවිතා වන්නේ", "tbl_r1c1": "අත්සන මුරපදය", "tbl_r1c2": "අක්ෂර 6–16, ලොකු අකුරු සහ අංක", "tbl_r1c3": "නිල ලේඛන අන්තර්ජාලයෙන් යැවීම — e-Tax, මාර්ගගත අයදුම්පත්", "tbl_r2c1": "පරිශීලක PIN", "tbl_r2c2": "ඉලක්කම් 4", "tbl_r2c3": "Mynaportal වෙත පිවිසීම, පහසුකම් සාප්පුවල සහතික මුද්‍රණය කිරීම, කාඩ්පත සෞඛ්‍ය රක්ෂණ කාඩ්පතක් ලෙස භාවිතා කිරීම", "pin_note": "PIN එක නැවත නැවත වැරදියට ඇතුළත් කිරීමෙන් එය අගුළු වැටේ; නැවත සැකසීම නගර කාර්යාලයේදී ස්වයංවම සිදු කරනු ලැබේ. ඔබ කාඩ්පත නැති කරගතහොත්, පැය 24 අත්හිටුවීමේ සේවාවට වහාම අමතන්න: 0120-95-0178 (ජපන්) හෝ 0120-0178-27 (විදේශීය භාෂා).", "val_h2": "වලංගුභාවය — විදේශීය පදිංචිකරුවන් සඳහා වන රීතිය", "val_li1": "<strong>ස්ථිර පදිංචිකරුවන්, විශේෂ ස්ථිර පදිංචිකරුවන්, සහ Highly Skilled Professional (ii):</strong> කාඩ්පත නිකුත් කිරීමෙන් පසු ඔබේ 10 වන උපන්දිනය දක්වා වලංගු වේ (නිකුත් කරන විට ඔබ වයස 18 ට අඩු නම් 5 වන උපන්දිනය දක්වා). ඇතුළත ඇති ඉලෙක්ට්‍රොනික සහතික නිකුත් කිරීමෙන් පසු ඔබේ 5 වන උපන්දිනයේදී කල් ඉකුත් වේ.", "val_li2": "<strong>අනෙකුත් මධ්‍යම සිට දිගු කාලීන පදිංචිකරුවන්:</strong> කාඩ්පත වලංගු වන්නේ ඔබේ <strong>රැඳී සිටීමේ කාලය කල් ඉකුත් වන දිනය</strong> දක්වා පමණි.", "val_li3": "<strong>ඔබේ රැඳී සිටීම අලුත් කිරීමෙන් කාඩ්පත ස්වයංක්‍රීයව දීර්ඝ නොවේ.</strong> ඔබ නව පදිංචි කාඩ්පතක් ලැබූ පසු, එය සහ ඔබේ My Number Card එක නගර කාර්යාලයට රැගෙන ගොස් කාඩ්පතේ කල් ඉකුත්වීම යාවත්කාලීන කරන්න. අලුත් කිරීම කල් ඉකුත් වීමට මාස 3 කට පෙර සිට කළ හැකි අතර නොමිලේය.", "use_h2": "කාඩ්පත ඔබට කරන්නේ කුමක්ද", "use_li1": "<strong>සෞඛ්‍ය රක්ෂණ කාඩ්පත:</strong> රක්ෂණ භාවිතය සඳහා කාඩ්පත ලියාපදිංචි කරන්න (සායනයක කියවනයකදී, Mynaportal හරහා, හෝ නගර කාර්යාලයේදී). 2024 දෙසැම්බර් සිට, නව කඩදාසි සෞඛ්‍ය රක්ෂණ කාඩ්පත් නිකුත් නොකෙරේ.", "use_li2": "<strong>පහසුකම් සාප්පුවල සහතික:</strong> ඔබේ පදිංචි සහතිකය (juminhyo) සහ අනෙකුත් සහතික පහසුකම් සාප්පු මුද්‍රණ යන්ත්‍රයකින් මුද්‍රණය කරන්න — නගර ශාලාවට වඩා ලාභදායී වන අතර වැඩි වේලාවක් විවෘතව පවතී.", "use_li3": "<strong>මාර්ගගත රාජ්‍ය සේවා:</strong> Mynaportal වෙත පිවිස e-Tax මගින් බදු ගොනු කරන්න.", "use_li4": "ජපානය පුරා පිළිගැනෙන <strong>ඡායාරූප හැඳුනුම්පත</strong>.", "src_h2": "නිල මූලාශ්‍ර", "src_li1": "<a href=\"https://www.kojinbango-card.go.jp/en/\">පුද්ගල අංක කාඩ්පත — නිල වෙබ් අඩවිය (J-LIS)</a>", "src_li2": "<a href=\"https://www.kojinbango-card.go.jp/hpsv/wpmng/assets/pdf/download/pamphlet-for-foreigners-en.pdf\">විදේශීය පදිංචිකරුවන් සඳහා තොරතුරු — නිල පත්‍රිකාව (Digital Agency / MIC)</a>", "src_note": "මෙම මාර්ගෝපදේශය Peakademy විසින් සරල භාෂාවෙන් සකසන ලද සාරාංශයක් මිස රාජ්‍ය පිටුවක් නොවේ. මෙහි ඇති යමක් නිල පිටුවකින් වෙනස් නම්, නිල පිටුව නිවැරදිය.", "backlink": "← සියලුම මාර්ගෝපදේශ"}};
+var sel=document.getElementById("langsel");
+Object.keys(NAMES).forEach(function(k){var o=document.createElement("option");o.value=k;o.textContent=NAMES[k];sel.appendChild(o);});
+function setLang(l){if(!I18N[l])l="en";var d=I18N[l];document.querySelectorAll("[data-i18n]").forEach(function(el){var k=el.getAttribute("data-i18n");if(d[k]!==undefined)el.innerHTML=d[k];});document.documentElement.lang=l;try{localStorage.setItem("guides-lang",l);}catch(e){}sel.value=l;}
+sel.addEventListener("change",function(){setLang(sel.value);});
+var saved="en";try{saved=localStorage.getItem("guides-lang")||"en";}catch(e){}
+setLang(saved);
+</script>
+</body>
+</html>
